@@ -1,0 +1,20 @@
+import NextAuth from 'next-auth';
+import { NextResponse } from 'next/server';
+import { authConfig } from '@/lib/auth/auth.config';
+
+const { auth } = NextAuth(authConfig);
+
+export default auth((req) => {
+  const isLoggedIn = !!req.auth;
+  const isProtected = req.nextUrl.pathname.startsWith('/projects');
+
+  if (isProtected && !isLoggedIn) {
+    const loginUrl = new URL('/login', req.nextUrl.origin);
+    loginUrl.searchParams.set('callbackUrl', req.nextUrl.pathname);
+    return NextResponse.redirect(loginUrl);
+  }
+});
+
+export const config = {
+  matcher: ['/projects/:path*'],
+};

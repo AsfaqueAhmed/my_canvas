@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime  @default(now())
+  projects     Project[]
+  assets       Asset[]
+}
+
+model Project {
+  id                String   @id @default(cuid())
+  ownerId           String
+  owner             User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title             String
+  widthPx           Int      @default(1280)
+  heightPx          Int      @default(720)
+  fps               Int      @default(30)
+  data              Json // Scene[]/SceneObject[] tree — see src/lib/types/project.ts
+  templateSourceId  String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  exports           Export[]
+
+  @@index([ownerId])
+}
+
+enum AssetKind {
+  IMAGE
+  AUDIO
+}
+
+model Asset {
+  id         String    @id @default(cuid())
+  ownerId    String
+  owner      User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  kind       AssetKind
+  storageKey String // relative path under UPLOAD_DIR (local storage for now)
+  url        String // URL the app serves this asset at, e.g. /api/assets/file/[storageKey]
+  mimeType   String
+  sizeBytes  Int
+  createdAt  DateTime  @default(now())
+
+  @@index([ownerId])
+}
+
+enum ExportStatus {
+  PENDING
+  PROCESSING
+  COMPLETE
+  FAILED
+}
+
+model Export {
+  id           String       @id @default(cuid())
+  projectId    String
+  project      Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  status       ExportStatus @default(PENDING)
+  storageKey   String? // set once the client-encoded MP4 is uploaded
+  url          String?
+  errorMessage String?
+  createdAt    DateTime     @default(now())
+  completedAt  DateTime?
+
+  @@index([projectId])
+}
+
+model Template {
+  id           String   @id @default(cuid())
+  title        String
+  thumbnailUrl String
+  data         Json // same Scene[]/SceneObject[] shape as Project.data
+  createdAt    DateTime @default(now())
+}

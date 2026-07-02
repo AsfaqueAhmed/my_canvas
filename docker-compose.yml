@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: canvas
+      POSTGRES_PASSWORD: canvas
+      POSTGRES_DB: my_canvas
+    ports:
+      - "5433:5432"
+    volumes:
+      - canvas_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U canvas -d my_canvas"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  canvas_db_data:

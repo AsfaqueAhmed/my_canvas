@@ -1,0 +1,81 @@
+import { createDefaultAnimationConfig, type Scene } from '@/lib/types/project';
+
+/**
+ * Hardcoded scene used to prove the Scene/SceneObject data model renders
+ * correctly on a react-konva canvas before any editing UI exists (M1).
+ */
+export const staticDemoScene: Scene = {
+  id: 'demo-scene-1',
+  order: 0,
+  durationMs: 3000,
+  backgroundColor: '#1e293b',
+  objects: [
+    {
+      id: 'obj-bg-shape',
+      type: 'shape',
+      shape: 'rectangle',
+      x: 60,
+      y: 60,
+      width: 400,
+      height: 260,
+      rotationDeg: 0,
+      zIndex: 0,
+      opacity: 1,
+      fill: '#38bdf8',
+      cornerRadius: 24,
+      entrance: createDefaultAnimationConfig(),
+      exit: createDefaultAnimationConfig(),
+    },
+    {
+      id: 'obj-ellipse',
+      type: 'shape',
+      shape: 'ellipse',
+      x: 780,
+      y: 420,
+      width: 260,
+      height: 260,
+      rotationDeg: 0,
+      zIndex: 0,
+      opacity: 0.9,
+      fill: '#f472b6',
+      entrance: createDefaultAnimationConfig(),
+      exit: createDefaultAnimationConfig(),
+    },
+    {
+      id: 'obj-icon',
+      type: 'icon',
+      libraryIconId: 'star',
+      x: 900,
+      y: 100,
+      width: 120,
+      height: 120,
+      rotationDeg: -12,
+      zIndex: 1,
+      opacity: 1,
+      fill: '#facc15',
+      entrance: createDefaultAnimationConfig(),
+      exit: createDefaultAnimationConfig(),
+    },
+    {
+      id: 'obj-heading',
+      type: 'text',
+      text: 'Easy Animaker',
+      fontFamily: 'Arial',
+      fontSizePx: 64,
+      fontWeight: 700,
+      color: '#f8fafc',
+      align: 'left',
+      x: 100,
+      y: 110,
+      width: 340,
+      height: 160,
+      rotationDeg: 0,
+      zIndex: 2,
+      opacity: 1,
+      entrance: createDefaultAnimationConfig(),
+      exit: createDefaultAnimationConfig(),
+    },
+  ],
+};
+
+export const staticDemoProjectDimensions = { widthPx: 1280, heightPx: 720 };
