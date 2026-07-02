@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx --yes create-next-app@14 . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-pnpm --no-turbopack)",
+      "Bash(rm -rf /tmp/my_canvas_scaffold)",
+      "Bash(npx --yes create-next-app@14 /tmp/my_canvas_scaffold --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-pnpm --no-turbopack)",
+      "Bash(pnpm add *)",
+      "Bash(pnpm view *)",
+      "Bash(pnpm remove *)",
+      "Bash(pnpm run *)"
+    ]
+  }
+}
